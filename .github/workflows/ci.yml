@@ -15,6 +15,8 @@ jobs:
   test:
     name: Test parser
     runs-on: ${{matrix.os}}
+    env:
+      NPM_CONFIG_IGNORE_SCRIPTS: true
     strategy:
       fail-fast: false
       matrix:
