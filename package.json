@@ -21,24 +21,29 @@
   "license": "MIT",
   "dependencies": {
     "node-addon-api": "^7.1.0",
-    "node-gyp-build": "^4.8.0"
+    "node-gyp-build": "^4.8.0",
+    "tree-sitter-clojure": "git@github.com:theHamsta/tree-sitter-clojure.git#commonlisp"
+  },
+  "devDependencies": {
+    "prebuildify": "^6.0.1",
+    "tree-sitter": "^0.25.0",
+    "tree-sitter-cli": "^0.27.3"
   },
   "peerDependencies": {
-    "tree-sitter": "^0.21.1"
+    "tree-sitter": "^0.25.0"
   },
   "peerDependenciesMeta": {
-    "tree_sitter": {
+    "tree-sitter": {
       "optional": true
     }
   },
+  "overrides": {
+    "tree-sitter": "^0.25.0"
+  },
+  "type": "module",
   "repository": {
     "type": "git",
-    "url": "git://github.com/theHamsta/tree-sitter-commonlisp"
-  },
-  "devDependencies": {
-    "tree-sitter-cli": "^0.24.4",
-    "tree-sitter-clojure": "git@github.com:theHamsta/tree-sitter-clojure.git#commonlisp",
-    "prebuildify": "^6.0.0"
+    "url": "git+https://github.com/tree-sitter-grammars/tree-sitter-commonlisp.git"
   },
   "files": [
     "grammar.js",
