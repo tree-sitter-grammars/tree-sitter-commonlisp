@@ -3,8 +3,8 @@ package tree_sitter_commonlisp_test
 import (
 	"testing"
 
-	tree_sitter "github.com/smacker/go-tree-sitter"
-	"github.com/tree-sitter/tree-sitter-commonlisp"
+	tree_sitter "github.com/tree-sitter/go-tree-sitter"
+	tree_sitter_commonlisp "github.com/tree-sitter-grammars/tree-sitter-commonlisp/bindings/go"
 )
 
 func TestCanLoadGrammar(t *testing.T) {
