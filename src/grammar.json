@@ -2502,8 +2502,17 @@
           }
         },
         {
-          "type": "SYMBOL",
-          "name": "for_clause_word"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "for_clause_word"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "conditional_for_clause_word"
+            }
+          ]
         },
         {
           "type": "REPEAT",
@@ -2515,6 +2524,65 @@
         {
           "type": "SYMBOL",
           "name": "_form"
+        }
+      ]
+    },
+    "conditional_for_clause_word": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_metadata_lit"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "marker",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "#+"
+              },
+              {
+                "type": "STRING",
+                "value": "#-"
+              }
+            ]
+          }
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_gap"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "condition",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_form"
+          }
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_gap"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "target",
+          "content": {
+            "type": "SYMBOL",
+            "name": "for_clause_word"
+          }
         }
       ]
     },
