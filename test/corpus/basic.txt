@@ -1342,3 +1342,125 @@ Issue #10
             (list_lit
               (sym_lit)
               (sym_lit))))))))
+
+================================================================================
+Loop Macro (reader conditionals in for clauses)
+================================================================================
+
+(defun update-othello-board (self &optional squares)
+  (with-slots (grid game) self
+    (loop for piece
+          #+:Lucid in
+          #+:Lucid (coerce (or squares (slot-value game 'squares)) 'list)
+          #-:Lucid across
+          #-:Lucid (or squares (slot-value game 'squares))
+          for pinboard-object in (capi:layout-description grid)
+          unless (eq (othello-square-piece pinboard-object) piece)
+          do
+          (setf (othello-square-piece pinboard-object) piece))))
+
+--------------------------------------------------------------------------------
+
+(source
+  (list_lit
+    (defun
+      (defun_header
+        keyword: (defun_keyword)
+        function_name: (sym_lit)
+        lambda_list: (list_lit
+          value: (sym_lit)
+          value: (sym_lit)
+          value: (sym_lit)))
+      value: (list_lit
+        value: (sym_lit)
+        value: (list_lit
+          value: (sym_lit)
+          value: (sym_lit))
+        value: (sym_lit)
+        value: (list_lit
+          (loop_macro
+            (loop_clause
+              (for_clause
+                variable: (sym_lit)
+                (conditional_for_clause_word
+                  condition: (kwd_lit
+                    (kwd_symbol))
+                  target: (for_clause_word))
+                (include_reader_macro
+                  condition: (kwd_lit
+                    (kwd_symbol))
+                  target: (list_lit
+                    value: (sym_lit)
+                    value: (list_lit
+                      value: (sym_lit)
+                      value: (sym_lit)
+                      value: (list_lit
+                        value: (sym_lit)
+                        value: (sym_lit)
+                        value: (quoting_lit
+                          value: (sym_lit))))
+                    value: (quoting_lit
+                      value: (sym_lit))))
+                (conditional_for_clause_word
+                  condition: (kwd_lit
+                    (kwd_symbol))
+                  target: (for_clause_word))
+                (include_reader_macro
+                  condition: (kwd_lit
+                    (kwd_symbol))
+                  target: (list_lit
+                    value: (sym_lit)
+                    value: (sym_lit)
+                    value: (list_lit
+                      value: (sym_lit)
+                      value: (sym_lit)
+                      value: (quoting_lit
+                        value: (sym_lit)))))))
+            (loop_clause
+              (for_clause
+                variable: (sym_lit)
+                (for_clause_word)
+                (list_lit
+                  value: (package_lit
+                    package: (sym_lit)
+                    symbol: (sym_lit))
+                  value: (sym_lit))))
+            (loop_clause
+              (condition_clause
+                (list_lit
+                  value: (sym_lit)
+                  value: (list_lit
+                    value: (sym_lit)
+                    value: (sym_lit))
+                  value: (sym_lit))))
+            (loop_clause
+              (do_clause
+                (list_lit
+                  value: (sym_lit)
+                  value: (list_lit
+                    value: (sym_lit)
+                    value: (sym_lit))
+                  value: (sym_lit))))))))))
+
+================================================================================
+Loop Macro (reader conditional for clause word)
+================================================================================
+
+(loop for i #+foo below 10 collect i)
+
+--------------------------------------------------------------------------------
+
+(source
+  (list_lit
+    (loop_macro
+      (loop_clause
+        (for_clause
+          variable: (sym_lit)
+          (conditional_for_clause_word
+            condition: (sym_lit)
+            target: (for_clause_word))
+          (num_lit)))
+      (loop_clause
+        (accumulation_clause
+          (accumulation_verb)
+          (sym_lit))))))

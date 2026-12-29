@@ -235,7 +235,16 @@ export default grammar(clojure, {
             '=')),
 
 
-        _for_part: $ => seq(repeat($._gap), $.for_clause_word, repeat($._gap), $._form),
+        _for_part: $ => seq(repeat($._gap), choice($.for_clause_word, $.conditional_for_clause_word), repeat($._gap), $._form),
+
+        // A reader conditional (#+/#-) whose target is a `for` clause word, e.g. `#+:Lucid in`.
+        conditional_for_clause_word: $ =>
+            seq(repeat($._metadata_lit),
+                field('marker', choice("#+", "#-")),
+                repeat($._gap),
+                field('condition', $._form),
+                repeat($._gap),
+                field('target', $.for_clause_word)),
 
         accumulation_verb: _ => loopSymbol(/(maximize|minimize|(collect|append|nconc|count)(ing)?|sum(ming)?|maximizing|minimizing)/),
         for_clause: $ => choice(seq(choice(loopSymbol('for'), loopSymbol('and'), loopSymbol('as')), repeat($._gap), field('variable', $._form), optional(field('type', seq(repeat($._gap), $._form))),
