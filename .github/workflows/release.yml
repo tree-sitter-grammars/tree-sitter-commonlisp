@@ -17,3 +17,5 @@ permissions:
 jobs:
   release:
     uses: tree-sitter/workflows/.github/workflows/release.yml@main
+    with:
+      generate: true

@@ -50,6 +50,9 @@ jobs:
       - name: Set up tree-sitter
         uses: tree-sitter/setup-action/cli@v2
 
+      - name: Generate parser
+        run: tree-sitter generate src/grammar.json
+
       - name: Build parser
         run: tree-sitter build
 

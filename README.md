@@ -25,6 +25,11 @@ This grammar is used in https://github.com/Wilfred/difftastic to generate syntax
 
 ## Usage
 
+The generated `parser.c` and the headers in `src/tree_sitter/` are not in the
+repository, only in the release archives and packages. Run
+`tree-sitter generate src/grammar.json` before building the parser or one of the
+bindings from a checkout.
+
 - C/C++
    - compilation run `make` (optional `make install`)
    - Follow the [Guide on using tree-sitter parsers](https://tree-sitter.github.io/tree-sitter/using-parsers/1-getting-started.html#getting-started)
